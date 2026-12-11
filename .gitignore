@@ -1,0 +1,9 @@
+# 编译产物与运行时数据
+/baidu-web-dl
+/baidu-web-dl.exe
+/data/
+/output/
+*.qpkg
+*.log
+*.tmp
+*.pid
