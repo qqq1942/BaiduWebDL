@@ -1,0 +1,59 @@
+#!/bin/sh /etc/rc.common
+
+START=99
+STOP=10
+USE_PROCD=1
+
+PROG="/usr/bin/baidu-web-dl"
+CONF="baiduwebdl"
+
+detect_default_download_dir() {
+	if [ -d "/mnt" ]; then
+		for d in /mnt/*; do
+			[ -d "$d" ] || continue
+			case "$d" in
+				/mnt/overlay*|/mnt/tmp*) continue ;;
+			esac
+			echo "$d/BaiduNetdisk"
+			return 0
+		done
+	fi
+	echo "/tmp/baiduwebdl_downloads"
+}
+
+start_service() {
+	config_load "$CONF"
+
+	local enabled port data_dir download_dir
+	config_get_bool enabled main enabled 1
+	[ "$enabled" -eq 1 ] || return 0
+
+	config_get port main port "8095"
+	config_get data_dir main data_dir "/etc/baiduwebdl"
+	config_get download_dir main download_dir ""
+
+	if [ -z "$download_dir" ]; then
+		download_dir=$(detect_default_download_dir)
+	fi
+
+	mkdir -p "$data_dir" "$download_dir" 2>/dev/null
+
+	procd_open_instance
+	procd_set_param command "$PROG" \
+		-listen ":$port" \
+		-data "$data_dir" \
+		-download-dir "$download_dir"
+	procd_set_param respawn 3600 5 5
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+service_triggers() {
+	procd_add_reload_trigger "$CONF"
+}
+
+reload_service() {
+	stop
+	start
+}

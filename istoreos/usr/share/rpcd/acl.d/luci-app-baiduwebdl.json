@@ -1,0 +1,17 @@
+{
+  "luci-app-baiduwebdl": {
+    "description": "Grant UCI and service status access for BaiduWebDL",
+    "read": {
+      "uci": [ "baiduwebdl" ],
+      "ubus": {
+        "service": [ "list" ]
+      }
+    },
+    "write": {
+      "uci": [ "baiduwebdl" ],
+      "ubus": {
+        "rc": [ "init" ]
+      }
+    }
+  }
+}

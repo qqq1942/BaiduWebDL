@@ -1,0 +1,5 @@
+config main 'main'
+	option enabled '1'
+	option port '8095'
+	option data_dir '/etc/baiduwebdl'
+	option download_dir ''

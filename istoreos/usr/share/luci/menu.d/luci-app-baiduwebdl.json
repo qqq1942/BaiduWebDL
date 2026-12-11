@@ -1,0 +1,13 @@
+{
+  "admin/services/baiduwebdl": {
+    "title": "百度网盘极速Web",
+    "order": 60,
+    "action": {
+      "type": "view",
+      "path": "baiduwebdl/config"
+    },
+    "depends": {
+      "acl": [ "luci-app-baiduwebdl" ]
+    }
+  }
+}

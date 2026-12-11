@@ -1,6 +1,6 @@
-# BaiduWebDL · 百度网盘极速 Web 版（威联通 QPKG）
+# BaiduWebDL · 百度网盘极速 Web 版（威联通 QPKG / iStoreOS）
 
-一个轻量、零 VNC、零 Docker 依赖的纯原生 Web 百度网盘 NAS 下载客户端，使用纯 Go 标准库编写（单文件静态二进制，约 6 MB，QPKG 仅 ~2.5 MB），专为 **威联通（QNAP QTS / QuTS hero x86_64）** 打造，亦可直接作为普通 Linux Web 服务运行。
+一个轻量、零 VNC、零 Docker 依赖的纯原生 Web 百度网盘 NAS / 软路由下载客户端，使用纯 Go 标准库编写（单文件静态二进制，约 6 MB，安装包仅 ~2.5 MB），原生支持 **威联通（QNAP QTS / QuTS hero x86_64）** 与 **iStoreOS / OpenWrt（x86_64 & ARM64）**。
 
 ## 核心特性
 
@@ -21,6 +21,18 @@
   - 每次点击下载可确认或临时更改保存位置，也可一键更新全局默认目录。
 - **零依赖极致轻量**：
   - 不需要 Docker / Container Station，不需要 VNC，内存占用极低，手机与电脑浏览器均丝滑适配。
+
+## iStoreOS / OpenWrt 安装步骤（支持 x86_64 & ARM64）
+
+### 方式 A：使用通用 `.run` 自解压安装器（最推荐，兼容 opkg 与新版 apk）
+1. 从 [Releases](https://github.com/qqq1942/BaiduWebDL/releases) 下载 `BaiduWebDL_*_iStoreOS_all.run`（内置 x86_64 与 ARM64 双架构，自动识别）。
+2. 打开 iStoreOS 后台 → **iStore 应用商店 → 手动安装**，上传该 `.run` 文件安装（或在 SSH 中执行 `sh BaiduWebDL_*_iStoreOS_all.run`）。
+3. 刷新 iStoreOS 后台页面，在左侧菜单 **「服务 → 百度网盘极速Web」** 即可开关服务、调整端口或一键打开 Web 控制台（默认 `http://<路由器IP>:8095/`）。
+4. 如需卸载，执行 `/usr/bin/baidu-web-dl-uninstall` 即可。
+
+### 方式 B：使用标准 `.ipk` 包（opkg 系统）
+1. 按设备架构下载 `baiduwebdl_*_x86_64.ipk` 或 `baiduwebdl_*_aarch64_generic.ipk`。
+2. 在 iStoreOS 商店「手动安装」上传，或通过 SSH 执行 `opkg install baiduwebdl_*.ipk`。
 
 ## 威联通（QNAP）安装步骤
 

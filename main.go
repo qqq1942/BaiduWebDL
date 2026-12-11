@@ -513,6 +513,8 @@ func (s *Server) handleLocalDirs(w http.ResponseWriter, r *http.Request) {
 			reqPath = cfg.DownloadDir
 		} else if st, err := os.Stat("/share"); err == nil && st.IsDir() {
 			reqPath = "/share"
+		} else if st, err := os.Stat("/mnt"); err == nil && st.IsDir() {
+			reqPath = "/mnt"
 		} else {
 			reqPath = "/"
 		}
@@ -574,6 +576,24 @@ func (s *Server) handleLocalDirs(w http.ResponseWriter, r *http.Request) {
 	addShortcut("🌐 远程装载 (.nd)", "/share/external/.nd/0")
 	addShortcut("⬇️ Download", "/share/Download")
 	addShortcut("📁 Public", "/share/Public")
+	// OpenWrt / iStoreOS 常见硬盘挂载根目录与子盘自动快捷入口
+	addShortcut("💾 挂载磁盘 (/mnt)", "/mnt")
+	if mntEntries, merr := os.ReadDir("/mnt"); merr == nil {
+		count := 0
+		for _, me := range mntEntries {
+			if strings.HasPrefix(me.Name(), ".") {
+				continue
+			}
+			mp := filepath.Join("/mnt", me.Name())
+			if st, err := os.Stat(mp); err == nil && st.IsDir() {
+				addShortcut("💽 "+me.Name(), mp)
+				count++
+				if count >= 4 {
+					break
+				}
+			}
+		}
+	}
 
 	writeJSON(w, http.StatusOK, map[string]any{
 		"current":   cleanPath,
